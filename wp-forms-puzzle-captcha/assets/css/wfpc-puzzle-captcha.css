@@ -1,0 +1,279 @@
+/* WP Forms Puzzle Captcha 5.2.0 – Light (default) and Dark styles.
+ * Theme it with CSS variables, e.g. .wpfc-slidercaptcha { --wfpc-accent: #e11d48; } */
+.wpfc-slidercaptcha {
+	--wfpc-accent: #2563eb;
+	--wfpc-ok: #16a34a;
+	--wfpc-err: #dc2626;
+	--wfpc-card-bg: #ffffff;
+	--wfpc-card-border: #e5e7eb;
+	--wfpc-text: #111827;
+	--wfpc-muted: #4b5563;
+	--wfpc-track-bg: #f3f4f6;
+	--wfpc-track-border: #e5e7eb;
+	--wfpc-thumb-bg: #ffffff;
+	--wfpc-thumb-border: #d1d5db;
+	--wfpc-thumb-fg: var(--wfpc-accent);
+	--wfpc-btn-bg: #f3f4f6;
+	--wfpc-btn-fg: #374151;
+	--wfpc-fill: color-mix(in srgb, var(--wfpc-accent) 14%, #ffffff);
+	--wfpc-ok-fill: #dcfce7;
+	--wfpc-err-fill: #fee2e2;
+	--wfpc-ok-text: #166534;
+	--wfpc-err-text: #b91c1c;
+	--wfpc-shadow: 0 4px 18px rgba(17, 24, 39, .08);
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 360px;
+	margin: 0 0 20px;
+	background: var(--wfpc-card-bg);
+	border: 1px solid var(--wfpc-card-border);
+	border-radius: 14px;
+	box-shadow: var(--wfpc-shadow);
+	color: var(--wfpc-text);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	line-height: 1.4;
+	text-align: left;
+}
+.wpfc-slidercaptcha.wpfc-theme-dark {
+	--wfpc-accent: #7aa7ff;
+	--wfpc-ok: #4ade80;
+	--wfpc-err: #f87171;
+	--wfpc-card-bg: #151b2e;
+	--wfpc-card-border: #2a3350;
+	--wfpc-text: #e5e7eb;
+	--wfpc-muted: #a3adc2;
+	--wfpc-track-bg: #0f1426;
+	--wfpc-track-border: #2a3350;
+	--wfpc-thumb-bg: var(--wfpc-accent);
+	--wfpc-thumb-border: var(--wfpc-accent);
+	--wfpc-thumb-fg: #0b1020;
+	--wfpc-btn-bg: #222a42;
+	--wfpc-btn-fg: #cbd5e1;
+	--wfpc-fill: color-mix(in srgb, var(--wfpc-accent) 28%, #0f1426);
+	--wfpc-ok-fill: rgba(74, 222, 128, .16);
+	--wfpc-err-fill: rgba(248, 113, 113, .16);
+	--wfpc-ok-text: #4ade80;
+	--wfpc-err-text: #fca5a5;
+	--wfpc-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+.wpfc-slidercaptcha *, .wpfc-slidercaptcha *::before, .wpfc-slidercaptcha *::after { box-sizing: border-box; }
+
+.wpfc-slidercaptcha.wpfc-card .wpfc-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	position: relative;
+	padding: 12px 14px 0;
+	background: none;
+	border: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--wfpc-text);
+}
+.wpfc-slidercaptcha .wpfc-card-body { display: block; padding: 10px 14px 14px; }
+.wpfc-slidercaptcha .wpfc-card-body .wpfc-captcha { display: block; max-width: 100%; }
+
+.wpfc-slidercaptcha canvas { display: block; max-width: none; }
+.wpfc-slidercaptcha canvas:first-child {
+	border-radius: 10px;
+	border: 0;
+	background: var(--wfpc-track-bg);
+}
+.wpfc-theme-dark canvas:first-child { outline: 1px solid var(--wfpc-card-border); }
+.wpfc-block { position: absolute; left: 0; top: 0; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35)); }
+
+/* Refresh button */
+.wpfc-slidercaptcha .wpfc-refreshIcon {
+	position: static;
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	background: var(--wfpc-btn-bg);
+	color: var(--wfpc-btn-fg);
+	cursor: pointer;
+	box-shadow: none;
+	transform: none;
+}
+.wpfc-slidercaptcha .wpfc-refreshIcon::after {
+	content: "";
+	width: 18px;
+	height: 18px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 1 0-2.3 5.7'/%3E%3Cpath d='M20 4v7h-7'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 1 0-2.3 5.7'/%3E%3Cpath d='M20 4v7h-7'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform .3s;
+}
+
+.wpfc-slidercaptcha .wpfc-refreshIcon:hover { background: var(--wfpc-btn-bg); color: var(--wfpc-accent); }
+.wpfc-slidercaptcha .wpfc-refreshIcon:focus-visible,
+.wpfc-slidercaptcha .wpfc-slider:focus-visible { outline: 2px solid var(--wfpc-accent); outline-offset: 2px; }
+
+/* Slider track */
+.wpfc-sliderContainer {
+	position: relative;
+	display: block;
+	height: 42px;
+	margin-top: 12px;
+	line-height: 40px;
+	text-align: center;
+	color: var(--wfpc-muted);
+	font-size: 13px;
+	user-select: none;
+	touch-action: none;
+}
+.wpfc-sliderbg {
+	position: absolute;
+	inset: 0;
+	height: 42px;
+	background: var(--wfpc-track-bg);
+	border: 1px solid var(--wfpc-track-border);
+	border-radius: 10px;
+}
+.wpfc-sliderMask {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 42px;
+	background: var(--wfpc-fill);
+	border-radius: 10px;
+}
+.wpfc-slider {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 40px;
+	height: 42px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--wfpc-thumb-bg);
+	border: 1px solid var(--wfpc-thumb-border);
+	border-radius: 9px;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, .14);
+	color: var(--wfpc-thumb-fg);
+	cursor: grab;
+	transition: background .2s, border-color .2s;
+	z-index: 2;
+}
+.wpfc-sliderContainer_active .wpfc-slider { cursor: grabbing; }
+.wpfc-sliderIcon, .wpfc-sliderIcon::after { display: block; width: 18px; height: 18px; }
+.wpfc-sliderIcon::after {
+	content: "";
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.wpfc-sliderText { position: relative; display: block; padding-left: 40px; pointer-events: none; }
+.wpfc-text-danger { color: var(--wfpc-err-text); }
+
+/* While dragging, after success or failure the label is hidden so it never sits under the handle. */
+.wpfc-sliderContainer_active .wpfc-sliderText,
+.wpfc-sliderContainer_success .wpfc-sliderText,
+.wpfc-sliderContainer_fail .wpfc-sliderText { visibility: hidden; }
+
+.wpfc-sliderContainer_success .wpfc-sliderMask { background: var(--wfpc-ok-fill); }
+.wpfc-sliderContainer_success .wpfc-slider { background: var(--wfpc-ok) !important; border-color: var(--wfpc-ok); color: #fff; cursor: default; }
+.wpfc-theme-dark .wpfc-sliderContainer_success .wpfc-slider { color: #052e16; }
+.wpfc-sliderContainer_success .wpfc-sliderIcon::after {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+.wpfc-sliderContainer_fail .wpfc-sliderMask { background: var(--wfpc-err-fill); }
+.wpfc-sliderContainer_fail .wpfc-slider { background: var(--wfpc-err) !important; border-color: var(--wfpc-err); color: #fff; }
+.wpfc-sliderContainer_fail .wpfc-sliderIcon::after {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+}
+.wpfc-sliderContainer_fail ~ .wpfc-status, .wpfc-sliderContainer_fail { animation: wpfc-shake .35s; }
+@keyframes wpfc-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .wpfc-sliderContainer_fail { animation: none; } }
+
+/* Status line under the track */
+.wpfc-status { display: block; min-height: 18px; margin-top: 8px; font-size: 13px; color: var(--wfpc-muted); }
+.wpfc-status:empty { min-height: 0; margin-top: 0; }
+.wpfc-is-success .wpfc-status { color: var(--wfpc-ok-text); font-weight: 600; }
+.wpfc-status.wpfc-status-error { color: var(--wfpc-err-text); }
+
+/* WordPress login screen: fit the narrow login box */
+.login form .wpfc-slidercaptcha { margin-bottom: 16px; }
+.login form .wpfc-slidercaptcha { margin-left: -12px; margin-right: -12px; width: calc(100% + 24px); }
+.login form .wpfc-slidercaptcha .wpfc-card-body { padding-left: 8px; padding-right: 8px; }
+.login form .wpfc-slidercaptcha .wpfc-card-header { padding-left: 10px; padding-right: 8px; }
+
+/* 5.2.1: theme-proof refresh button. Some themes (e.g. Astra, Elementor kits) style every
+ * button:hover/:focus/:active with borders, shadows, outlines or colour changes. */
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon,
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:hover,
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:focus,
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:active,
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:visited {
+	border: 0 !important;
+	border-width: 0 !important;
+	border-style: none !important;
+	box-shadow: none !important;
+	outline: none !important;
+	text-decoration: none !important;
+	text-shadow: none !important;
+	background: var(--wfpc-btn-bg) !important;
+	background-image: none !important;
+	padding: 0 !important;
+	min-width: 0 !important;
+	width: 34px !important;
+	height: 34px !important;
+	line-height: 1 !important;
+	border-radius: 9px !important;
+	transform: none !important;
+	transition: color .2s !important;
+	-webkit-appearance: none;
+	appearance: none;
+}
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon { color: var(--wfpc-btn-fg) !important; }
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:hover,
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:active { color: var(--wfpc-accent) !important; }
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:focus:not(:hover):not(:focus-visible) { color: var(--wfpc-btn-fg) !important; }
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:focus-visible {
+	outline: 2px solid var(--wfpc-accent) !important;
+	outline-offset: 2px !important;
+	color: var(--wfpc-accent) !important;
+}
+.wpfc-slidercaptcha button.wpfc-refreshIcon::-moz-focus-inner { border: 0 !important; padding: 0 !important; }
+.wpfc-slidercaptcha button.wpfc-refreshIcon::before { content: none !important; display: none !important; }
+.wpfc-slidercaptcha button.wpfc-refreshIcon::after { border: 0 !important; box-shadow: none !important; outline: none !important; }
+
+/* 5.2.3: the refresh icon is an inline SVG. The old masked ::after icon rotated on hover,
+ * which left a thin line at the mask edges on scaled displays (e.g. 125% Windows scaling). */
+html body .wpfc-slidercaptcha button.wpfc-refreshIcon::after,
+html body .wpfc-slidercaptcha button.wpfc-refreshIcon:hover::after { content: none !important; display: none !important; -webkit-mask: none !important; mask: none !important; background: none !important; transform: none !important; }
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon,
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:hover,
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:focus,
+html body .wpfc-slidercaptcha .wpfc-card-header button.wpfc-refreshIcon:active {
+	background-color: #f3f4f6 !important;
+	background-color: var(--wfpc-btn-bg, #f3f4f6) !important;
+	overflow: hidden !important;
+	will-change: auto !important;
+}
+.wpfc-slidercaptcha .wpfc-refreshIcon svg.wpfc-refreshSvg {
+	display: block;
+	width: 18px !important;
+	height: 18px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	background: none !important;
+	stroke: currentColor;
+	fill: none;
+	pointer-events: none;
+	transform: none !important;
+}

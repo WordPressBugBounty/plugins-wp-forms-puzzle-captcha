@@ -1,0 +1,84 @@
+/* Nitin Rathod Hub — admin header, tabs and dashboard. Brand gradient #2879fe → #db49ff. */
+.nr-hub-screen{--nrh-g1:#2879fe;--nrh-g2:#db49ff;--nrh-grad:linear-gradient(120deg,#2879fe 0%,#db49ff 100%);--nrh-ink:#1d2327;--nrh-mut:#646970;--nrh-line:#e2e4e7}
+.nr-hub-head{margin:0 0 10px -20px;width:calc(100% + 20px);box-sizing:border-box}
+.nr-hub-screen #wpbody-content{padding-top:0}
+.nr-hub-bar{display:flex;align-items:center;gap:16px;padding:14px 24px;background:var(--nrh-grad);color:#fff;min-height:44px}
+.nr-hub-logo{display:inline-flex;line-height:0;border-radius:6px}
+.nr-hub-logo:focus{box-shadow:0 0 0 2px #fff;outline:0}
+.nr-hub-logo img{height:42px;width:auto;display:block}
+.nr-hub-sep{width:1px;height:34px;background:rgba(255,255,255,.45)}
+.nr-hub-titles{display:flex;flex-direction:column;line-height:1.25}
+.nr-hub-crumb{font-size:12px;opacity:.85}
+.nr-hub-title{font-size:18px;font-weight:600}
+.nr-hub-spacer{flex:1}
+.nr-hub-ver{font-size:12px;font-weight:600;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 10px}
+.nr-hub-hbtn{display:inline-flex;align-items:center;gap:4px;color:#fff;text-decoration:none;font-weight:500;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:5px 12px;background:rgba(255,255,255,.12)}
+.nr-hub-hbtn:hover,.nr-hub-hbtn:focus{color:#fff;background:rgba(255,255,255,.25)}
+.nr-hub-hbtn .dashicons{font-size:16px;width:16px;height:16px}
+.nr-hub-tabs{display:flex;flex-wrap:wrap;gap:2px;background:#fff;border-bottom:1px solid var(--nrh-line);padding:0 18px}
+.nr-hub-tab{position:relative;display:inline-flex;align-items:center;gap:6px;padding:13px 14px 12px;color:#50575e;text-decoration:none;font-size:14px;font-weight:500}
+.nr-hub-tab:hover{color:var(--nrh-ink)}
+.nr-hub-tab:focus{box-shadow:inset 0 0 0 2px #2271b1;outline:0}
+.nr-hub-tab.is-active{color:var(--nrh-ink);font-weight:600}
+.nr-hub-tab.is-active:after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--nrh-grad)}
+.nr-hub-count{font-size:11px;font-weight:600;line-height:18px;min-width:18px;text-align:center;padding:0 6px;border-radius:999px;background:#f0f0f1;color:#50575e}
+.nr-hub-tab.is-active .nr-hub-count{background:var(--nrh-grad);color:#fff}
+/* Dashboard */
+.nr-hub-wrap{max-width:1180px}
+.nr-hub-welcome{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--nrh-line);border-left:4px solid var(--nrh-g1);border-radius:10px;padding:16px 20px;margin:4px 0 8px}
+.nr-hub-welcome h2{margin:0 0 4px;font-size:17px}
+.nr-hub-welcome p{margin:0;color:#50575e}
+.nr-hub-h{display:flex;align-items:baseline;gap:10px;font-size:14px;margin:24px 0 10px}
+.nr-hub-muted{color:var(--nrh-mut);font-weight:400;font-size:12px}
+.nr-hub-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.nr-hub-stat{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--nrh-line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--nrh-ink);transition:box-shadow .15s,border-color .15s}
+a.nr-hub-stat:hover,a.nr-hub-stat:focus{border-color:#c5b8ff;box-shadow:0 4px 14px rgba(29,35,39,.07);color:var(--nrh-ink)}
+.nr-hub-stat-l{font-size:12px;color:var(--nrh-mut)}
+.nr-hub-stat-v{font-size:24px;font-weight:700;line-height:1.2}
+/* Source line: icon box is fixed so the 20px dashicons default can't push it down or into the text. */
+.nr-hub-stat-p{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:2px;font-size:11px;line-height:16px;color:var(--nrh-mut)}
+.nr-hub-stat-p .nr-hub-stat-ic{flex:0 0 14px;display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin:0;padding:0;font-size:14px;line-height:1;vertical-align:middle;color:#8c8f94}
+.nr-hub-stat-p .nr-hub-stat-ic:before{width:auto;height:auto;font-size:14px;line-height:1}
+.nr-hub-stat-p .nr-hub-dot:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.nr-hub-stat-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr-hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.nr-hub-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--nrh-line);border-radius:12px;padding:18px;transition:box-shadow .15s}
+.nr-hub-card:hover{box-shadow:0 6px 20px rgba(29,35,39,.08)}
+.nr-hub-card.is-inactive{background:#fbfbfc}
+.nr-hub-card.is-more{border:1.5px dashed #c9b7ff;background:linear-gradient(120deg,rgba(40,121,254,.05),rgba(219,73,255,.06))}
+.nr-hub-card-top{display:flex;align-items:flex-start;gap:12px}
+.nr-hub-card h3{margin:0;font-size:14px;line-height:1.3}
+.nr-hub-card p{margin:0;color:#50575e;line-height:1.5;flex:1}
+.nr-hub-ic{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center}
+.nr-hub-ic .dashicons{font-size:22px;width:22px;height:22px}
+.nr-hub-c-blue{background:#e8f0ff;color:#2879fe}.nr-hub-c-purple{background:#f8e9ff;color:#a93ad6}.nr-hub-c-green{background:#e5f7f1;color:#0f8a63}.nr-hub-c-orange{background:#fff1e6;color:#c45a00}.nr-hub-c-grey{background:#f0f0f1;color:#646970}.nr-hub-c-grad{background:var(--nrh-grad);color:#fff}
+.nr-hub-badge{margin-left:auto;font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.nr-hub-badge.is-on{background:#e6f6ec;color:#0a6e35}
+.nr-hub-badge.is-off{background:#f0f0f1;color:#50575e}
+.nr-hub-badge:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
+.nr-hub-badge.is-off:before{background:transparent;border:1px solid currentColor;width:4px;height:4px}
+.nr-hub-mini{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:10px 0 0;border-top:1px solid #f0f0f1;color:var(--nrh-mut);font-size:12px}
+.nr-hub-mini li{margin:0}
+.nr-hub-mini b{color:var(--nrh-ink);font-size:13px}
+.nr-hub-acts{display:flex;gap:8px;align-items:center;border-top:1px solid #f0f0f1;padding-top:12px}
+.nr-hub-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #c3c4c7;background:#fff;color:#2c3338;border-radius:6px;padding:5px 12px;font-size:13px;font-weight:500;line-height:18px;text-decoration:none}
+.nr-hub-btn:hover,.nr-hub-btn:focus{border-color:#8c8f94;color:var(--nrh-ink)}
+.nr-hub-btn.is-primary{background:var(--nrh-grad);border-color:transparent;color:#fff}
+.nr-hub-btn.is-primary:hover,.nr-hub-btn.is-primary:focus{color:#fff;filter:brightness(.95)}
+.nr-hub-btn:focus{box-shadow:0 0 0 2px #fff,0 0 0 4px #2271b1;outline:0}
+.nr-hub-foot{margin-top:26px;color:var(--nrh-mut);font-size:12px}
+.nr-hub-panel{background:#fff;border:1px solid var(--nrh-line);border-radius:10px;padding:6px 20px 14px;margin:0 0 16px;max-width:820px}
+.nr-hub-panel h2{font-size:15px}
+.nr-hub-check{display:flex;gap:10px;align-items:flex-start}
+.nr-hub-check input{margin-top:3px}
+.nr-hub-note{background:#fcf9e8;border-left:4px solid #dba617;padding:8px 12px}
+.nr-hub-table{margin-bottom:8px}
+@media (max-width:782px){
+	.nr-hub-head{margin:0 0 10px -10px;padding-top:46px;width:calc(100% + 10px)}
+	.nr-hub-screen #wpbody{padding-top:0}
+	.nr-hub-bar{flex-wrap:wrap;padding:12px 14px;gap:10px}
+	.nr-hub-logo img{height:34px}
+	.nr-hub-sep{display:none}
+	.nr-hub-tabs{padding:0 6px;overflow-x:auto;flex-wrap:nowrap}
+	.nr-hub-tab{white-space:nowrap;padding:12px 10px 11px}
+}
